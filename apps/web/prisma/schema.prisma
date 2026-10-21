@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Team {
+  id          Int     @id @default(autoincrement())
+  externalId  Int     @unique
+  name        String
+  shortName   String?
+  tla         String?
+  crest       String?
+
+  homeMatches Match[] @relation("HomeTeam")
+  awayMatches Match[] @relation("AwayTeam")
+}
+
+model Match {
+  id          Int      @id @default(autoincrement())
+  externalId  Int      @unique
+
+  homeTeamId  Int
+  awayTeamId  Int
+
+  homeTeam    Team     @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam    Team     @relation("AwayTeam", fields: [awayTeamId], references: [id])
+
+  homeScore   Int?
+  awayScore   Int?
+
+  utcDate     DateTime
+  status      String
+}

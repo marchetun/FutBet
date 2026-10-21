@@ -17,8 +17,12 @@ export default function Matchcard({homeTeam, awayTeam,homeScore, awayScore}:Matc
 
 return(
     <article>
-        <h2>{homeTeam} vs {awayTeam}</h2>
-        <p>{homeScore} - {awayScore}</p>
+     
+    <p>
+    {homeTeam} {homeScore ?? "-"}
+    {" - "}
+    {awayScore ?? "-"} {awayTeam}
+    </p>
 
         <button onClick={toggleFavorite}>
         {isFavorite ? "★ Favorito" : "☆ Añadir a favoritos"}
