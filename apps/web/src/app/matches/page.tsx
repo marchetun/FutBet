@@ -68,11 +68,7 @@ export default function MatchesPage(){
         <div key={match.id}>
 
         <MatchCard
-          key={match.id}
-          homeTeam = {match.homeTeam}
-          awayTeam = {match.awayTeam}
-          homeScore = {match.homeScore}
-          awayScore = {match.awayScore}
+          {...match} //le paso las propiedades directamente
         />
 
         <Link href={`/matches/${match.id}`}>Ver detalles</Link>

@@ -14,8 +14,8 @@ export async function GET() {
 
     const formattedMatches = matches.map((match) => ({
         id: match.id,
-        homeTeam: match.homeTeam.name,
-        awayTeam: match.awayTeam.name,
+        homeTeam: match.homeTeam,
+        awayTeam: match.awayTeam,
         homeScore: match.homeScore,
         awayScore: match.awayScore,
         utcDate: match.utcDate,

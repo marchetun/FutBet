@@ -22,6 +22,8 @@ model Team {
 
   homeMatches Match[] @relation("HomeTeam")
   awayMatches Match[] @relation("AwayTeam")
+
+  standing Standing?
 }
 
 model Match {
@@ -39,4 +41,24 @@ model Match {
 
   utcDate     DateTime
   status      String
+}
+
+model Standing {
+    id             Int     @id @default(autoincrement())
+
+    teamId         Int     @unique
+    team           Team    @relation(fields: [teamId], references: [id])
+
+    position       Int
+    played         Int
+    wins           Int
+    draws          Int
+    losses         Int
+
+    goalsFor       Int
+    goalsAgainst   Int
+    goalDifference Int
+    points         Int
+
+    form           String?
 }

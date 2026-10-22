@@ -1,10 +1,15 @@
+import { Team } from "./team";
+
 export type Standing = {
-  team: string;
-  played: number;
-  wins: number;
-  draws: number;
-  losses: number;
-  goalsFor: number;
-  goalsAgainst: number;
-  points: number;
+    position: number;
+    team: Team;
+    played: number;
+    wins: number;
+    draws: number;
+    losses: number;
+    goalsFor: number;
+    goalsAgainst: number;
+    goalDifference: number;
+    points: number;
+    form: string | null;
 };

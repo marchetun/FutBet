@@ -1,7 +1,8 @@
+import { Team } from "./team";
 export type Match = {
     id: number;
-    homeTeam: string;
-    awayTeam: string;
+    homeTeam: Team;
+    awayTeam: Team;
     homeScore: number | null;
     awayScore: number | null;
     utcDate: string;
