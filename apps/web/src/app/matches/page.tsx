@@ -90,7 +90,7 @@ useEffect(() => {
       >
           {showAll ? "Mostrar jornada actual" : "Mostrar todos los partidos"}
       </button>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
       
       {visibleMatches.map(match =>(

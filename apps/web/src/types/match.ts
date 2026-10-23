@@ -8,4 +8,8 @@ export type Match = {
     utcDate: string;
     status: string;
     matchday: number | null;
+    //para las bets
+    homeOdds: number | null;
+    drawOdds: number | null;
+    awayOdds: number | null;
 };

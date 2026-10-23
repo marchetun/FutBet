@@ -24,6 +24,10 @@ export async function GET() {
         utcDate: match.utcDate,
         status: match.status,
         matchday: match.matchday,
+
+        homeOdds: match.homeOdds?.toNumber() ?? null,
+        drawOdds: match.drawOdds?.toNumber() ?? null,
+        awayOdds: match.awayOdds?.toNumber() ?? null,
     }));
 
     return NextResponse.json({
