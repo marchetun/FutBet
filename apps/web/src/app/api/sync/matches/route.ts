@@ -17,6 +17,7 @@ type ApiMatch = {
             away: number | null;
         };
     };
+    matchday : number;
 };
 
 export async function POST() {
@@ -31,7 +32,7 @@ export async function POST() {
 
     try {
         const response = await fetch(
-            "https://api.football-data.org/v4/competitions/PD/matches",
+            "https://api.football-data.org/v4/competitions/PD/matches",//cuando yo hago esta petición me devuelve los partidos de la última jornada 
             {
                 headers: {
                     "X-Auth-Token": apiKey,
@@ -46,6 +47,43 @@ export async function POST() {
         }
 
         const data: { matches: ApiMatch[] } = await response.json();
+
+        //Sincronización de la jornada actual
+
+        const competitionResponse = await fetch(
+    "https://api.football-data.org/v4/competitions/PD",
+    {
+        headers: {
+            "X-Auth-Token": apiKey,
+        },
+        cache: "no-store",
+    }
+);
+
+if (!competitionResponse.ok) {
+    throw new Error(
+        `Error al obtener la competición: ${competitionResponse.status}`
+    );
+}
+
+const competitionData: {
+    currentSeason: {
+        currentMatchday: number | null;
+    };
+} = await competitionResponse.json();
+
+const currentMatchday =
+    competitionData.currentSeason.currentMatchday;
+
+if (currentMatchday === null) {
+    throw new Error("La jornada actual no está disponible");
+}
+
+await prisma.competitionState.upsert({
+    where: { id: 1 },
+    update: { currentMatchday },
+    create: { id: 1, currentMatchday },
+});
 
         let saved = 0;
         let skipped = 0;
@@ -75,6 +113,7 @@ export async function POST() {
                     awayScore: match.score.fullTime.away,
                     utcDate: new Date(match.utcDate),
                     status: match.status,
+                    matchday : match.matchday,
                 },
                 create: {
                     externalId: match.id,
@@ -84,8 +123,11 @@ export async function POST() {
                     awayScore: match.score.fullTime.away,
                     utcDate: new Date(match.utcDate),
                     status: match.status,
+                    matchday : match.matchday,
                 },
             });
+
+           
 
             saved++;
         }
@@ -94,6 +136,7 @@ export async function POST() {
             message: "Sincronización completada",
             saved,
             skipped,
+            currentMatchday,
         });
 
     } catch (error) {

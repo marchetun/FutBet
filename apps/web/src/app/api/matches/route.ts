@@ -8,10 +8,13 @@ export async function GET() {
       awayTeam:true
     },
     orderBy:{
-      utcDate:"desc",
+      utcDate:"asc",
     },
   });
 
+  const state = await prisma.competitionState.findUnique({
+    where: { id: 1 },
+});
     const formattedMatches = matches.map((match) => ({
         id: match.id,
         homeTeam: match.homeTeam,
@@ -20,8 +23,12 @@ export async function GET() {
         awayScore: match.awayScore,
         utcDate: match.utcDate,
         status: match.status,
+        matchday: match.matchday,
     }));
 
-    return NextResponse.json(formattedMatches);
+    return NextResponse.json({
+      currentMatchDay : state?.currentMatchday ?? null,
+      matches: formattedMatches,
+    });
     
 }

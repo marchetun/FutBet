@@ -7,4 +7,5 @@ export type Match = {
     awayScore: number | null;
     utcDate: string;
     status: string;
+    matchday: number | null;
 };

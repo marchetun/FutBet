@@ -11,47 +11,68 @@ export default function MatchesPage(){
      // Estado que contiene los partidos de la API
   const [matches, setMatches] = useState<Match[]>([]);
 
-  // Estado que controla el filtro
-  const [onlyGoals, setOnlyGoals] = useState(false);
+  // Jornada actual obtenida del backend
+  const [currentMatchDay, setCurrentMatchday] = useState<number | null>(null);
+
+  // Controla si mostramos todos los partidos
+  const [showAll, setShowAll] = useState(false);
 
   // Estados de carga y error
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   //tenemos que crear una funcion para setOnlyGoals
-    function setOnly(){
-      return setOnlyGoals((previous)=>!previous);//cambia el caracter
+   function toggleShowAll() {
+    setShowAll((previous) => !previous);
+}
+
+
+  useEffect(() => {
+    async function loadMatches() {
+        try {
+            console.log("Iniciando petición a la API");
+
+            const response = await fetch("/api/matches");
+
+            if (!response.ok) {
+                throw new Error("No se pudieron cargar los partidos");
+            }
+
+            const data: {
+                currentMatchDay: number | null;
+                matches: Match[];
+            } = await response.json();
+
+            console.log("Respuesta de la API:", data);
+
+            setCurrentMatchday(data.currentMatchDay);
+            setMatches(data.matches);
+
+        } catch (err) {
+            setError(
+                err instanceof Error ? err.message : "Error desconocido"
+            );
+        } finally {
+            setLoading(false);
+        }
     }
 
-
-    useEffect(()=>{
-      async function loadMatches(){
-         try{
-        const response = await fetch("/api/matches");
-        if(!response.ok){
-          throw new Error("No se pudieron cargar los partidos");
-        }
-        const data: Match[] = await response.json();
-        setMatches(data);
-      }catch(err){
-        setError(err instanceof Error ? err.message : "Error desconocido");
-      }finally{
-         setLoading(false);
-      }
-       
-      }
-     loadMatches();
-    }, []);
+  loadMatches();
+}, []);
+useEffect(() => {
+    console.log("Jornada actualizada:", currentMatchDay);
+}, [currentMatchDay]);
     //Utilizamos useMemo() para que guarde los resultados.
     //Así se tiene que reendirizar otra vez la página evitamos que haga el filtro (muy costoso ) si no cambian las dependencias
-  const visibleMatches = useMemo(()=>{
 
-    return matches.filter((match)=>{
-
-      if(!onlyGoals)return true;
-
-      return match.awayScore + match.homeScore > 0 ;
-    })}, [onlyGoals, matches] );
+   const visibleMatches = useMemo(() => {
+    if (showAll) {
+        return matches;
+    }
+    return matches.filter(
+        (match) => match.matchday === currentMatchDay
+    );
+}, [matches, showAll, currentMatchDay]);
 
     if(loading){
       return <p>Cargando partidos...</p>;
@@ -63,7 +84,15 @@ export default function MatchesPage(){
     <div>
       <h1>Football matches</h1>
       <p> Mostrando {visibleMatches.length} de {matches.length}</p>
-      <button onClick={setOnly}>Mostrar Partidos con Goles</button>
+      <button
+          onClick={toggleShowAll}
+          className="border rounded-lg px-4 py-2"
+      >
+          {showAll ? "Mostrar jornada actual" : "Mostrar todos los partidos"}
+      </button>
+      <div className="grid grid-cols-3 gap-4">
+
+      
       {visibleMatches.map(match =>(
         <div key={match.id}>
 
@@ -76,6 +105,7 @@ export default function MatchesPage(){
         </div>
        
       ))}
+    </div>
     </div>
   )
 }

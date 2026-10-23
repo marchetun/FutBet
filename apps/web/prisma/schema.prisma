@@ -41,6 +41,8 @@ model Match {
 
   utcDate     DateTime
   status      String
+
+  matchday Int?
 }
 
 model Standing {
@@ -61,4 +63,9 @@ model Standing {
     points         Int
 
     form           String?
+}
+
+model CompetitionState {
+    id              Int      @id @default(1)
+    currentMatchday Int
 }
