@@ -25,9 +25,11 @@ export async function GET() {
         status: match.status,
         matchday: match.matchday,
 
-        homeOdds: match.homeOdds?.toNumber() ?? null,
-        drawOdds: match.drawOdds?.toNumber() ?? null,
-        awayOdds: match.awayOdds?.toNumber() ?? null,
+        odds: {
+          homeOdds: match.homeOdds?.toNumber()??null,
+          drawOdds: match.drawOdds?.toNumber() ?? null,
+          awayOdds: match.awayOdds?.toNumber() ?? null,
+        }
     }));
 
     return NextResponse.json({

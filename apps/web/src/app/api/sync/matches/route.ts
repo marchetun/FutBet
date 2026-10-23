@@ -1,5 +1,20 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+/**
+ * 
+ * type ApiOdds = {
+    homeWin : number | null;
+    draw : number |null;
+    awayWin : number | null;
+}
+ * 
+ * 
+ * 
+ *   //para las bets
+    odds : ApiOdds;
+ * 
+ * 
+ */
 
 type ApiMatch = {
     id: number;
@@ -18,6 +33,7 @@ type ApiMatch = {
         };
     };
     matchday : number;
+   
 };
 
 export async function POST() {
@@ -114,6 +130,7 @@ await prisma.competitionState.upsert({
                     utcDate: new Date(match.utcDate),
                     status: match.status,
                     matchday : match.matchday,
+                    
                 },
                 create: {
                     externalId: match.id,
@@ -124,6 +141,7 @@ await prisma.competitionState.upsert({
                     utcDate: new Date(match.utcDate),
                     status: match.status,
                     matchday : match.matchday,
+
                 },
             });
 
@@ -131,12 +149,26 @@ await prisma.competitionState.upsert({
 
             saved++;
         }
+//Para las bets
+const oddsResponse = await fetch(
+    "http://localhost:3000/api/sync/odds",
+    {
+        method: "POST",
+    }
+);
+
+if (!oddsResponse.ok) {
+    throw new Error("Error al sincronizar las cuotas");
+}
+
+const oddsResult = await oddsResponse.json();
 
         return NextResponse.json({
             message: "Sincronización completada",
             saved,
             skipped,
             currentMatchday,
+            odds : oddsResult,
         });
 
     } catch (error) {

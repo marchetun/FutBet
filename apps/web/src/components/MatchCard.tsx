@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Match } from "@/types/match";
 import Image from "next/image";
-
+import BetComponent from "@/components/BetComponent";
 export default function MatchCard(match: Match) {
     const [isFavorite, setIsFavorite] = useState(false);
 
@@ -83,7 +83,11 @@ export default function MatchCard(match: Match) {
                 </div>
 
             </div>
-
+            {/*Añadimos el betComponent */}
+            <BetComponent
+                matchId={match.id}
+                odds={match.odds}
+                />
             {/* Botón de favoritos */}
             <div className="flex justify-end mt-4">
                 <button

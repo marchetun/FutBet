@@ -81,7 +81,9 @@ model Team {
 
   standing Standing?
 }
-
+model Odds{
+  
+}
 model Match {
   id          Int      @id @default(autoincrement())
   externalId  Int      @unique

@@ -1,4 +1,5 @@
 import { Team } from "./team";
+import { Odds } from "./odds";
 export type Match = {
     id: number;
     homeTeam: Team;
@@ -9,7 +10,5 @@ export type Match = {
     status: string;
     matchday: number | null;
     //para las bets
-    homeOdds: number | null;
-    drawOdds: number | null;
-    awayOdds: number | null;
+    odds : Odds;
 };
