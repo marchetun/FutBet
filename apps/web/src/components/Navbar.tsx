@@ -18,22 +18,26 @@ export default async function Navbar() {
                 <div className="flex items-center gap-4">
                     {user ? (
                         <>
-                            <span>{user.email}</span>
+                            <span>User : {user.email}</span>
                             <span>
-                                {user.balance.toString()} créditos
+                                Balance: {user.balance.toString()} créditos
                             </span>
+                             <Link href="/my-bets" className="px-4 py-2 rounded-full bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition-colors cursor-pointer">
+                                Mis bets
+                            </Link>
                             <LogoutButton />
                         </>
                     ) : (
                         <>
                             <Link href="/login">
-                                Iniciar sesión
+                                Login
                             </Link>
                             <Link href="/register">
-                                Registrarse
+                                Register
                             </Link>
                         </>
                     )}
+                   
                 </div>
             </nav>
         </header>
