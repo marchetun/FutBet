@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { settleBets } from "@/lib/bet_settlement"
 /**
  * 
  * type ApiOdds = {
@@ -157,11 +158,13 @@ const oddsResponse = await fetch(
     }
 );
 
+
 if (!oddsResponse.ok) {
     throw new Error("Error al sincronizar las cuotas");
 }
 
 const oddsResult = await oddsResponse.json();
+const settle = await settleBets();
 
         return NextResponse.json({
             message: "Sincronización completada",
@@ -169,6 +172,7 @@ const oddsResult = await oddsResponse.json();
             skipped,
             currentMatchday,
             odds : oddsResult,
+            bets_settle : settle,
         });
 
     } catch (error) {
@@ -179,4 +183,5 @@ const oddsResult = await oddsResponse.json();
             { status: 500 }
         );
     }
+
 }
