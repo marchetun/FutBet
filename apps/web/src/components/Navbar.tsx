@@ -13,6 +13,7 @@ export default async function Navbar() {
                     <Link href="/matches">Partidos</Link>
                     <Link href="/standings">Clasificación</Link>
                     <Link href="/teams">Equipos</Link>
+                    <Link href="/leaderboard">LeaderBoard</Link>
                 </div>
 
                 <div className="flex items-center gap-4">
