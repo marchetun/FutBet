@@ -74,17 +74,24 @@ model Bet {
 }
 
 model Team {
-  id          Int     @id @default(autoincrement())
-  externalId  Int     @unique
-  name        String
-  shortName   String?
-  tla         String?
-  crest       String?
+    id          Int      @id @default(autoincrement())
+    externalId  Int      @unique
+    name        String
+    shortName   String?
+    tla         String?
+    crest       String?
 
-  homeMatches Match[] @relation("HomeTeam")
-  awayMatches Match[] @relation("AwayTeam")
+    venue       String?
+    founded     Int?
+    website     String?
+    clubColors  String?
+    coachName   String?
 
-  standing Standing?
+    homeMatches Match[]  @relation("HomeTeam")
+    awayMatches Match[]  @relation("AwayTeam")
+    standing    Standing?
+
+    players     Player[]
 }
 
 
@@ -159,4 +166,19 @@ model WalletTransaction {
   bet       Bet?                  @relation(fields: [betId], references: [id])
 
   @@index([userId, createdAt])
+}
+model Player {
+    id          Int      @id @default(autoincrement())
+    externalId  Int      @unique
+    name        String
+    position    String?
+    nationality String?
+    dateOfBirth DateTime?
+    shirtNumber Int?
+    photo       String?
+
+    teamId      Int
+    team Team @relation(fields: [teamId], references: [id])
+
+    @@index([teamId])
 }
