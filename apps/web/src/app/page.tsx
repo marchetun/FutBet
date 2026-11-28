@@ -1,12 +1,15 @@
-import Link from "next/link";
+import HeroSection from "@/components/home/HeroSection";
+import QuickNavigation from "@/components/home/QuickNavigation";
 
-const matches_route = "/matches";
-export default function Home(){
-  return (
-    <main>
-      <h1>FUTBET SP</h1>
-      <p>Bienvenido a nuestra plataforma de fútbol</p>
-      <Link href={matches_route}>Ver partidos</Link>
-    </main>
-  );
+export default function HomePage() {
+
+    return (
+        <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 md:px-6">
+
+            <HeroSection />
+
+            <QuickNavigation />
+
+        </main>
+    );
 }
