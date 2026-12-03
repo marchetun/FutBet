@@ -16,7 +16,7 @@ export default function ApiTestPage(){
         async function loadMatches(){
              const response = await fetch("http://localhost:3000/api/matches"); //la api se expone en esta página
               if(!response.ok){
-                throw new Error("No se pudieron cargar los datos");
+                throw new Error("Could not load data");
                 }
              const data : Match[] = await response.json();
              setMatches(data);
@@ -25,7 +25,7 @@ export default function ApiTestPage(){
     }, []);
     return(
         <section>
-            <h1>Partidos obtenidos desde la API</h1>
+            <h1>Matches retrieved from the API</h1>
             
                  {matches.map((match) => (
                     <p key={match.id}>

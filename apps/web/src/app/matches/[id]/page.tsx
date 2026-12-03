@@ -19,7 +19,7 @@ export default async function MatchDetailPage({params}:Props){
     <section>
       <h1>{match.homeTeam} vs {match.awayTeam}</h1>
       <p>
-        Resultado: {match.homeScore} - {match.awayScore}
+        Result: {match.homeScore} - {match.awayScore}
       </p>
     </section>
   );

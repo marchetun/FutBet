@@ -43,7 +43,7 @@ async function placeBet(
 
     if (!response.ok) {
         throw new Error(
-            data.error || "No se pudo realizar la apuesta"
+            data.error || "Could not place bet"
         );
     }
 
@@ -140,7 +140,7 @@ export default function BetComponent({
             console.log("Apuesta registrada:", bet);
 
             setSuccess(
-                `Apuesta #${bet.id} registrada correctamente`
+                `Bet #${bet.id} placed successfully`
             );
 
             // Limpiamos el formulario
@@ -155,7 +155,7 @@ export default function BetComponent({
             setError(
                 err instanceof Error
                     ? err.message
-                    : "Error desconocido"
+                    : "Unknown error"
             );
         } finally {
             setLoading(false);
@@ -166,7 +166,7 @@ export default function BetComponent({
         <div className="mt-4 border-t pt-4 space-y-3">
 
             <h3 className="text-sm font-semibold">
-                Apuesta 1X2
+                1X2 bet
             </h3>
 
             {/* Botones 1, X, 2 */}
@@ -213,7 +213,7 @@ export default function BetComponent({
                 <div className="space-y-3">
 
                     <label className="block text-sm">
-                        Importe de la apuesta
+                        Bet amount
 
                         <input
                             type="number"
@@ -230,17 +230,17 @@ export default function BetComponent({
                                 mt-1 w-full rounded-lg
                                 border p-2
                             "
-                            placeholder="Ej. 10"
+                            placeholder="e.g. 10"
                         />
                     </label>
 
                     {/* Premio potencial */}
                     <p className="text-sm">
-                        Retorno potencial:{" "}
+                        Potential payout:{" "}
                         <strong>
                             {potentialPayout.toFixed(2)}
                         </strong>{" "}
-                        créditos
+                        credits
                     </p>
 
                     {/* Botón para confirmar */}
@@ -262,8 +262,8 @@ export default function BetComponent({
                         "
                     >
                         {loading
-                            ? "Registrando apuesta..."
-                            : "Realizar apuesta"}
+                            ? "Placing bet..."
+                            : "Place bet"}
                     </button>
                 </div>
             )}

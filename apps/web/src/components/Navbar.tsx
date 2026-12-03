@@ -9,32 +9,32 @@ export default async function Navbar() {
         <header className="border-b p-4">
             <nav className="flex items-center justify-between">
                 <div className="flex gap-6">
-                    <Link href="/">Inicio</Link>
-                    <Link href="/matches">Partidos</Link>
-                    <Link href="/standings">Clasificación</Link>
-                    <Link href="/teams">Equipos</Link>
-                    <Link href="/leaderboard">LeaderBoard</Link>
+                    <Link href="/">Home</Link>
+                    <Link href="/matches">Matches</Link>
+                    <Link href="/standings">Standings</Link>
+                    <Link href="/teams">Teams</Link>
+                    <Link href="/leaderboard">Leaderboard</Link>
                 </div>
 
                 <div className="flex items-center gap-4">
                     {user ? (
                         <>
-                            <span>User : {user.email}</span>
+                            <span>User: {user.email}</span>
                             <span>
-                                Balance: {user.balance.toString()} créditos
+                                Balance: {user.balance.toString()} credits
                             </span>
                              <Link href="/my-bets" className="px-4 py-2 rounded-full bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition-colors cursor-pointer">
-                                Mis bets
+                                My bets
                             </Link>
                             <LogoutButton />
                         </>
                     ) : (
                         <>
                             <Link href="/login">
-                                Login
+                                Log in
                             </Link>
                             <Link href="/register">
-                                Register
+                                Sign up
                             </Link>
                         </>
                     )}

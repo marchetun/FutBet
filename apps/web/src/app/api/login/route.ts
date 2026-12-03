@@ -16,7 +16,7 @@ export async function POST(request: Request) {
             !password
         ) {
             return NextResponse.json(
-                { error: "Email y contraseña obligatorios" },
+                { error: "Email and password are required" },
                 { status: 400 }
             );
         }
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
         if (!user) {
             return NextResponse.json(
-                { error: "Credenciales incorrectas" },
+                { error: "Incorrect email or password" },
                 { status: 401 }
             );
         }
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
         if (!validPassword) {
             return NextResponse.json(
-                { error: "Credenciales incorrectas" },
+                { error: "Incorrect email or password" },
                 { status: 401 }
             );
         }
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
         await createSession(user.id);
 
         return NextResponse.json({
-            message: "Sesión iniciada correctamente",
+            message: "Logged in successfully",
             user: {
                 id: user.id,
                 email: user.email,
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
         console.error("Error al iniciar sesión:", error);
 
         return NextResponse.json(
-            { error: "Error interno del servidor" },
+            { error: "Internal server error" },
             { status: 500 }
         );
     }

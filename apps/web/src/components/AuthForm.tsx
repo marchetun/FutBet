@@ -48,7 +48,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
             if (!response.ok) {
                 throw new Error(
-                    data.error || "Error de autenticación"
+                    data.error || "Authentication error"
                 );
             }
 
@@ -60,7 +60,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
             setError(
                 err instanceof Error
                     ? err.message
-                    : "Error desconocido"
+                    : "Unknown error"
             );
         } finally {
             setLoading(false);
@@ -75,8 +75,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
             >
                 <h1 className="text-2xl font-bold">
                     {isRegister
-                        ? "Crear cuenta en FutBet"
-                        : "Iniciar sesión"}
+                        ? "Create your FutBet account"
+                        : "Log in"}
                 </h1>
 
                 <div>
@@ -84,7 +84,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         htmlFor="email"
                         className="mb-2 block text-sm font-medium"
                     >
-                        Correo electrónico
+                        Email address
                     </label>
 
                     <input
@@ -95,7 +95,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
-                        placeholder="ejemplo@gmail.com"
+                        placeholder="name@example.com"
                     />
                 </div>
 
@@ -104,7 +104,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         htmlFor="password"
                         className="mb-2 block text-sm font-medium"
                     >
-                        Contraseña
+                        Password
                     </label>
 
                     <input
@@ -120,7 +120,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
-                        placeholder="Introduce tu contraseña"
+                        placeholder="Enter your password"
                     />
                 </div>
 
@@ -136,23 +136,23 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
                 >
                     {loading
-                        ? "Procesando..."
+                        ? "Processing..."
                         : isRegister
-                            ? "Registrarse"
-                            : "Iniciar sesión"}
+                        ? "Sign up"
+                        : "Log in"}
                 </button>
 
                 <p className="text-center text-sm text-gray-600">
                     {isRegister
-                        ? "¿Ya tienes una cuenta?"
-                        : "¿Todavía no tienes una cuenta?"}{" "}
+                        ? "Already have an account?"
+                        : "Don't have an account yet?"}{" "}
                     <Link
                         href={isRegister ? "/login" : "/register"}
                         className="font-semibold text-blue-600 hover:underline"
                     >
                         {isRegister
-                            ? "Inicia sesión"
-                            : "Regístrate"}
+                            ? "Log in"
+                            : "Sign up"}
                     </Link>
                 </p>
             </form>

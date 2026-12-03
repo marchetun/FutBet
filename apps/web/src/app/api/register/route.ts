@@ -18,7 +18,7 @@ export async function POST(request : Request){
             password.length > 128
         ) {
             return NextResponse.json(
-                { error: "Email o contraseña no válidos" },
+                { error: "Invalid email or password" },
                 { status: 400 }
             );
             }
@@ -36,7 +36,7 @@ export async function POST(request : Request){
 
          if (existingUser) {
             return NextResponse.json(
-                { error: "El email ya está registrado" },
+                { error: "Email is already registered" },
                 { status: 409 }
             );
         }
@@ -56,7 +56,7 @@ export async function POST(request : Request){
 
             return NextResponse.json(
             {
-                message: "Usuario registrado correctamente",
+                message: "User registered successfully",
                 user: {
                     id: user.id,
                     email: user.email,
@@ -72,7 +72,7 @@ export async function POST(request : Request){
             error.code === "P2002"
         ) {
             return NextResponse.json(
-                { error: "El email ya está registrado" },
+                { error: "Email is already registered" },
                 { status: 409 }
             );
         }
@@ -80,7 +80,7 @@ export async function POST(request : Request){
         console.error("Error al registrar usuario:", error);
 
         return NextResponse.json(
-            { error: "Error interno del servidor" },
+            { error: "Internal server error" },
             { status: 500 }
         );
     }

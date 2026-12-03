@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     if (!userId) {
         return NextResponse.json(
-            { error: "Debes iniciar sesión" },
+            { error: "You must log in" },
             { status: 401 }
         );
     }
@@ -28,14 +28,14 @@ export async function POST(request: NextRequest) {
         body = await request.json();
     } catch {
         return NextResponse.json(
-            { error: "JSON inválido" },
+            { error: "Invalid JSON" },
             { status: 400 }
         );
     }
 
     if (!body || typeof body !== "object") {
         return NextResponse.json(
-            { error: "Datos inválidos" },
+            { error: "Invalid data" },
             { status: 400 }
         );
     }
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     if (!Number.isSafeInteger(matchId) ||
         (matchId as number) <= 0) {
         return NextResponse.json(
-            { error: "Partido inválido" },
+            { error: "Invalid match" },
             { status: 400 }
         );
     }
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
         !validSelections.includes(selection as Selection)
     ) {
         return NextResponse.json(
-            { error: "Selección inválida" },
+            { error: "Invalid selection" },
             { status: 400 }
         );
     }
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
         !/^\d{1,10}(\.\d{1,2})?$/.test(stake)
     ) {
         return NextResponse.json(
-            { error: "Importe inválido" },
+            { error: "Invalid stake amount" },
             { status: 400 }
         );
     }
@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
 
     if (amount.lte(0)) {
         return NextResponse.json(
-            { error: "La apuesta debe ser positiva" },
+            { error: "The stake must be greater than zero" },
             { status: 400 }
         );
     }
@@ -173,10 +173,10 @@ export async function POST(request: NextRequest) {
 
     } catch (error) {
         const messages: Record<string, [string, number]> = {
-            MATCH_NOT_FOUND: ["Partido no encontrado", 404],
-            MATCH_CLOSED: ["Las apuestas están cerradas", 409],
-            ODDS_UNAVAILABLE: ["Cuotas no disponibles", 409],
-            INSUFFICIENT_BALANCE: ["Saldo insuficiente", 409],
+            MATCH_NOT_FOUND: ["Match not found", 404],
+            MATCH_CLOSED: ["Betting is closed for this match", 409],
+            ODDS_UNAVAILABLE: ["Odds are unavailable", 409],
+            INSUFFICIENT_BALANCE: ["Insufficient balance", 409],
         };
 
         if (error instanceof Error && messages[error.message]) {
@@ -193,7 +193,7 @@ export async function POST(request: NextRequest) {
             error.code === "P2034"
         ) {
             return NextResponse.json(
-                { error: "Conflicto temporal. Inténtalo de nuevo." },
+                { error: "Temporary conflict. Please try again." },
                 { status: 409 }
             );
         }
@@ -201,7 +201,7 @@ export async function POST(request: NextRequest) {
         console.error("Error creando apuesta:", error);
 
         return NextResponse.json(
-            { error: "Error interno del servidor" },
+            { error: "Internal server error" },
             { status: 500 }
         );
     }

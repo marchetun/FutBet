@@ -8,7 +8,7 @@ export async function GET() {
 
     if (!userId) {
         return NextResponse.json(
-            { error: "Debes iniciar sesión" },
+            { error: "You must log in" },
             { status: 401 }
         );
     }
@@ -61,7 +61,7 @@ export async function GET() {
         console.error("Error obteniendo apuestas:", error);
 
         return NextResponse.json(
-            { error: "No se pudieron obtener las apuestas" },
+            { error: "Could not retrieve bets" },
             { status: 500 }
         );
     }

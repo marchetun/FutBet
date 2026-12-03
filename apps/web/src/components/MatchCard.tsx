@@ -21,7 +21,7 @@ export default function MatchCard(match: Match) {
                 </span>
 
                 <span className="text-sm text-gray-500">
-                    {new Date(match.utcDate).toLocaleString("es-ES", {
+                    {new Date(match.utcDate).toLocaleString("en-GB", {
                         day: "2-digit",
                         month: "short",
                         hour: "2-digit",
@@ -38,7 +38,7 @@ export default function MatchCard(match: Match) {
                     {match.homeTeam.crest && (
                         <Image
                             src={match.homeTeam.crest}
-                            alt={`Escudo de ${match.homeTeam.name}`}
+                            alt={`${match.homeTeam.name} crest`}
                             width={45}
                             height={45}
                             unoptimized
@@ -70,7 +70,7 @@ export default function MatchCard(match: Match) {
                     {match.awayTeam.crest && (
                         <Image
                             src={match.awayTeam.crest}
-                            alt={`Escudo de ${match.awayTeam.name}`}
+                            alt={`${match.awayTeam.name} crest`}
                             width={45}
                             height={45}
                             unoptimized
@@ -102,7 +102,7 @@ export default function MatchCard(match: Match) {
                 >
                     {isFavorite
                         ? "★ Favorito"
-                        : "☆ Añadir a favoritos"}
+                        : "☆ Add to favorites"}
                 </button>
             </div>
 

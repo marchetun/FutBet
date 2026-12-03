@@ -20,7 +20,7 @@ export default function LogoutButton() {
 
     return (
         <button onClick={handleLogout}   className="px-4 py-2 rounded-full bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition-colors cursor-pointer" >
-            Cerrar sesión
+            Log out
         </button>
     );
 }

@@ -7,11 +7,11 @@ import { getSessionUserId } from "@/lib/auth";
 function getSelectionLabel(selection: string) {
     switch (selection) {
         case "HOME":
-            return "Victoria local";
+            return "Home win";
         case "DRAW":
-            return "Empate";
+            return "Draw";
         case "AWAY":
-            return "Victoria visitante";
+            return "Away win";
         default:
             return selection;
     }
@@ -20,13 +20,13 @@ function getSelectionLabel(selection: string) {
 function getStatusLabel(status: string) {
     switch (status) {
         case "PENDING":
-            return "Pendiente";
+            return "Pending";
         case "WON":
-            return "Ganada";
+            return "Won";
         case "LOST":
-            return "Perdida";
+            return "Lost";
         case "VOID":
-            return "Anulada";
+            return "Void";
         default:
             return status;
     }
@@ -72,7 +72,7 @@ async function MyBetsContent() {
     if (bets.length === 0) {
         return (
             <p className="rounded-lg border p-6 text-gray-500">
-                Todavía no has realizado ninguna apuesta.
+                You haven't placed any bets yet.
             </p>
         );
     }
@@ -106,7 +106,7 @@ async function MyBetsContent() {
                         </div>
 
                         <p className="mb-4 text-sm text-gray-500">
-                            {bet.match.utcDate.toLocaleString("es-ES", {
+                            {bet.match.utcDate.toLocaleString("en-GB", {
                                 timeZone: "Europe/Madrid",
                                 dateStyle: "medium",
                                 timeStyle: "short",
@@ -116,7 +116,7 @@ async function MyBetsContent() {
                         <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                             <div>
                                 <p className="text-gray-500">
-                                    Pronóstico
+                                    Selection
                                 </p>
                                 <p className="font-semibold">
                                     {getSelectionLabel(bet.selection)}
@@ -125,7 +125,7 @@ async function MyBetsContent() {
 
                             <div>
                                 <p className="text-gray-500">
-                                    Importe
+                                    Stake
                                 </p>
                                 <p className="font-semibold">
                                     {bet.stake.toFixed(2)}
@@ -134,7 +134,7 @@ async function MyBetsContent() {
 
                             <div>
                                 <p className="text-gray-500">
-                                    Cuota
+                                    Odds
                                 </p>
                                 <p className="font-semibold">
                                     {bet.odds.toFixed(2)}
@@ -143,7 +143,7 @@ async function MyBetsContent() {
 
                             <div>
                                 <p className="text-gray-500">
-                                    Retorno potencial
+                                    Potential payout
                                 </p>
                                 <p className="font-semibold">
                                     {potentialPayout.toFixed(2)}
@@ -153,13 +153,13 @@ async function MyBetsContent() {
 
                         {bet.status === "WON" && bet.payout !== null && (
                             <p className="mt-4 font-semibold text-green-700">
-                                Premio recibido: {bet.payout.toFixed(2)} créditos
+                                Winnings: {bet.payout.toFixed(2)} credits
                             </p>
                         )}
 
                         {bet.match.status === "FINISHED" && (
                             <p className="mt-4 text-sm">
-                                Resultado: {bet.match.homeScore}
+                                Result: {bet.match.homeScore}
                                 {" - "}
                                 {bet.match.awayScore}
                             </p>
@@ -175,10 +175,10 @@ export default function MyBetsPage() {
     return (
         <main className="mx-auto w-full max-w-5xl px-4 py-8">
             <h1 className="mb-6 text-3xl font-bold">
-                Mis apuestas
+                My bets
             </h1>
 
-            <Suspense fallback={<p>Cargando apuestas...</p>}>
+            <Suspense fallback={<p>Loading bets...</p>}>
                 <MyBetsContent />
             </Suspense>
         </main>
