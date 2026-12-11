@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { matches } from "@/data/matches";
+import { prisma } from "@/lib/prisma";
+
+export const instant = false;
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -9,7 +11,19 @@ type Props = {
 
 export default async function MatchDetailPage({params}:Props){
     const {id} = await params;
-    const match = matches.find((m)=>m.id===Number(id));//hay que poner number porque el parámetro llega en string
+    const matchId = Number(id);
+
+    if (!Number.isSafeInteger(matchId) || matchId <= 0) {
+        notFound();
+    }
+
+    const match = await prisma.match.findUnique({
+        where: { id: matchId },
+        include: {
+            homeTeam: true,
+            awayTeam: true,
+        },
+    });
     
     if(!match){
         return notFound();
@@ -17,7 +31,7 @@ export default async function MatchDetailPage({params}:Props){
 
      return (
     <section>
-      <h1>{match.homeTeam} vs {match.awayTeam}</h1>
+      <h1>{match.homeTeam.name} vs {match.awayTeam.name}</h1>
       <p>
         Result: {match.homeScore} - {match.awayScore}
       </p>

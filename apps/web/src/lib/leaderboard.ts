@@ -94,7 +94,7 @@ export async function getLeaderboard(): Promise<LeaderboardEntry[]> {
             a.userId - b.userId
     );
 
-    return leaderboard.map(({ userId, ...entry }, index) => ({
+    return leaderboard.map((entry, index) => ({
         rank: index + 1,
         ...entry,
     }));

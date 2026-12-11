@@ -13,6 +13,7 @@ export async function GET() {
   });
 
     const formattedStandings: Standing[] = standings.map((standing) => ({
+        position: standing.position,
         team: standing.team,
         played: standing.played,
         wins: standing.wins,
@@ -20,6 +21,7 @@ export async function GET() {
         losses: standing.losses,
         goalsFor: standing.goalsFor,
         goalsAgainst: standing.goalsAgainst,
+        goalDifference: standing.goalDifference,
         points: standing.points,
         form: standing.form,
     }));

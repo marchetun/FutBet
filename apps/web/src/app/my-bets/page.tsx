@@ -72,7 +72,7 @@ async function MyBetsContent() {
     if (bets.length === 0) {
         return (
             <p className="rounded-lg border p-6 text-gray-500">
-                You haven't placed any bets yet.
+                You haven&apos;t placed any bets yet.
             </p>
         );
     }
