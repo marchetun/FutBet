@@ -52,7 +52,7 @@ export async function POST() {
 
     if (!total) {
       return NextResponse.json(
-        { error: "La API no devolvió la clasificación TOTAL" },
+        { error: "The API did not return the TOTAL standings" },
         { status: 502 },
       );
     }
@@ -93,14 +93,14 @@ export async function POST() {
     }
 
     return NextResponse.json({
-      message: "Clasificación sincronizada",
+      message: "Standings synchronized",
       saved,
       skipped,
     });
   } catch (error) {
-    console.error("Error sincronizando standings:", error);
+    console.error("Error synchronizing standings:", error);
     return NextResponse.json(
-      { error: "No se pudo sincronizar la clasificación" },
+      { error: "Could not synchronize the standings" },
       { status: 500 },
     );
   }

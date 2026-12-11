@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { ChevronLeft } from "lucide-react";
 
 import { getTeamById } from "@/lib/teams";
 import FootballPitch from "@/components/FootballPitch";
@@ -28,24 +30,28 @@ async function TeamContent({
     }
 
     return (
-        <main className="mx-auto max-w-6xl space-y-8 px-4 py-8">
+        <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:px-8">
 
             <Link
                 href="/teams"
-                className="text-sm text-blue-500 hover:underline"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-lime-400 hover:text-lime-400"
             >
-                ← Back to teams
+                <ChevronLeft size={18} />
+                Back to teams
             </Link>
 
             {/* Team information */}
 
-            <header className="flex flex-wrap items-center gap-6 rounded-xl border p-6">
+            <header className="flex flex-wrap items-center gap-6 rounded-2xl border border-slate-700 bg-[#151f30] p-6">
 
                 {team.crest && (
-                    <img
+                    <Image
                         src={team.crest}
                         alt={team.name}
+                        width={96}
+                        height={96}
                         className="h-24 w-24 object-contain"
+                        unoptimized
                     />
                 )}
 
@@ -55,11 +61,11 @@ async function TeamContent({
                         {team.name}
                     </h1>
 
-                    <p>Stadium: {team.venue ?? "Unknown"}</p>
+                    <p className="text-slate-300">Stadium: {team.venue ?? "Unknown"}</p>
 
-                    <p>Coach: {team.coachName ?? "Unknown"}</p>
+                    <p className="text-slate-300">Coach: {team.coachName ?? "Unknown"}</p>
 
-                    <p>Founded: {team.founded ?? "Unknown"}</p>
+                    <p className="text-slate-300">Founded: {team.founded ?? "Unknown"}</p>
 
                 </div>
 

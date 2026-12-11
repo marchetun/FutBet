@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { settleBets } from "@/lib/bet_settlement"
+import { POST as syncOdds } from "../odds/route";
 /**
  * 
  * type ApiOdds = {
@@ -60,7 +61,7 @@ export async function POST() {
 
         if (!competitionResponse.ok) {
             throw new Error(
-                `Error al obtener la competición: ${competitionResponse.status}`
+                `Could not retrieve the competition: ${competitionResponse.status}`
             );
         }
 
@@ -76,7 +77,7 @@ export async function POST() {
             competitionData.currentSeason.currentMatchday;
 
         if (currentMatchday === null) {
-            throw new Error("La jornada actual no está disponible");
+            throw new Error("The current matchday is unavailable");
         }
 
         await prisma.competitionState.upsert({
@@ -160,23 +161,17 @@ export async function POST() {
             saved++;
         }
 //Para las bets
-const oddsResponse = await fetch(
-    "http://localhost:3000/api/sync/odds",
-    {
-        method: "POST",
-    }
-);
-
+const oddsResponse = await syncOdds();
 
 if (!oddsResponse.ok) {
-    throw new Error("Error al sincronizar las cuotas");
+    throw new Error("Could not synchronize odds");
 }
 
 const oddsResult = await oddsResponse.json();
 const settle = await settleBets();
 
         return NextResponse.json({
-            message: "Sincronización completada",
+            message: "Synchronization completed",
             saved,
             skipped,
             currentMatchday,
@@ -188,7 +183,7 @@ const settle = await settleBets();
         console.error(error);
 
         return NextResponse.json(
-            { error: "No se pudieron sincronizar los partidos" },
+            { error: "Could not synchronize matches" },
             { status: 500 }
         );
     }

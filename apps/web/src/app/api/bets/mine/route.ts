@@ -58,7 +58,7 @@ export async function GET() {
             }
         );
     } catch (error) {
-        console.error("Error obteniendo apuestas:", error);
+        console.error("Error retrieving bets:", error);
 
         return NextResponse.json(
             { error: "Could not retrieve bets" },

@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        console.error("Error creando apuesta:", error);
+        console.error("Error creating bet:", error);
 
         return NextResponse.json(
             { error: "Internal server error" },

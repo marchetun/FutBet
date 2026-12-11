@@ -62,7 +62,7 @@ export async function POST(request: Request) {
         });
 
     } catch (error) {
-        console.error("Error al iniciar sesión:", error);
+        console.error("Error logging in:", error);
 
         return NextResponse.json(
             { error: "Internal server error" },

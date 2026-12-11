@@ -108,7 +108,7 @@ export async function POST(request : Request){
             );
         }
 
-        console.error("Error al registrar usuario:", error);
+        console.error("Error registering user:", error);
 
         return NextResponse.json(
             { error: "Internal server error" },

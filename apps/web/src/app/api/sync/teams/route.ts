@@ -8,7 +8,7 @@ export async function POST() {
 
     if (!apiKey) {
         return NextResponse.json(
-            { error: "Falta configurar FOOTBALL_DATA_API_KEY" },
+            { error: "FOOTBALL_DATA_API_KEY is not configured" },
             { status: 500 }
         );
     }
@@ -27,7 +27,7 @@ export async function POST() {
 
         if (!response.ok) {
             throw new Error(
-                `Error de football-data.org: ${response.status}`
+                `football-data.org error: ${response.status}`
             );
         }
 
@@ -88,7 +88,7 @@ export async function POST() {
         }
 
         return NextResponse.json({
-            message: "Equipos y jugadores sincronizados correctamente",
+            message: "Teams and players synchronized successfully",
             total: data.teams.length,
             playersSynced,
         });
@@ -98,7 +98,7 @@ export async function POST() {
         console.error(error);
 
         return NextResponse.json(
-            { error: "No se pudieron sincronizar los equipos y jugadores" },
+            { error: "Could not synchronize teams and players" },
             { status: 500 }
         );
     }

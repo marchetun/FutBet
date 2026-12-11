@@ -57,7 +57,7 @@ export async function POST() {
         }
 
         return NextResponse.json({
-            message: "Cuotas simuladas calculadas",
+            message: "Simulated odds calculated",
             updated,
             skipped,
         });
@@ -66,7 +66,7 @@ export async function POST() {
         console.error(error);
 
         return NextResponse.json(
-            { error: "Error al calcular las cuotas" },
+            { error: "Could not calculate odds" },
             { status: 500 }
         );
     }

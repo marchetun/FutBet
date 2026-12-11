@@ -1,16 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import type { Match } from "@/types/match";
 import Image from "next/image";
 import BetComponent from "@/components/BetComponent";
 export default function MatchCard(match: Match) {
-    const [isFavorite, setIsFavorite] = useState(false);
-
-    function toggleFavorite() {
-        setIsFavorite((previous) => !previous);
-    }
-
     return (
         <article className="border rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
 
@@ -88,24 +81,6 @@ export default function MatchCard(match: Match) {
                 matchId={match.id}
                 odds={match.odds}
                 />
-            {/* Botón de favoritos */}
-            <div className="flex justify-end mt-4">
-                <button
-                    type="button"
-                    onClick={toggleFavorite}
-                    aria-pressed={isFavorite}
-                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        isFavorite
-                            ? "bg-yellow-100 text-yellow-700"
-                            : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                    }`}
-                >
-                    {isFavorite
-                        ? "★ Favorito"
-                        : "☆ Add to favorites"}
-                </button>
-            </div>
-
         </article>
     );
 }

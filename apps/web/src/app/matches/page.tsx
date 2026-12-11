@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from "react";
 import MatchCard from "@/components/MatchCard";
-import Link from "next/link";
 import type { Match } from "@/types/match";
 
 import {
@@ -422,20 +421,7 @@ export default function MatchesPage() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
 
                 {visibleMatches.map(match => (
-
-                    <div key={match.id} className="space-y-2">
-
-                        <MatchCard {...match} />
-
-                        <Link
-                            href={`/matches/${match.id}`}
-                            className="block text-center text-sm font-medium text-lime-400 hover:underline"
-                        >
-                            View details →
-                        </Link>
-
-                    </div>
-
+                    <MatchCard key={match.id} {...match} />
                 ))}
 
             </div>
