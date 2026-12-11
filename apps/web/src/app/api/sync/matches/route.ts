@@ -48,8 +48,8 @@ export async function POST() {
     }
 
     try {
-        const response = await fetch(
-            "https://api.football-data.org/v4/competitions/PD/matches",//cuando yo hago esta petición me devuelve los partidos de la última jornada 
+        const competitionResponse = await fetch(
+            "https://api.football-data.org/v4/competitions/PD",
             {
                 headers: {
                     "X-Auth-Token": apiKey,
@@ -58,49 +58,58 @@ export async function POST() {
             }
         );
 
+        if (!competitionResponse.ok) {
+            throw new Error(
+                `Error al obtener la competición: ${competitionResponse.status}`
+            );
+        }
+
+        const competitionData: {
+            currentSeason: {
+                startDate: string;
+                endDate: string;
+                currentMatchday: number | null;
+            };
+        } = await competitionResponse.json();
+
+        const currentMatchday =
+            competitionData.currentSeason.currentMatchday;
+
+        if (currentMatchday === null) {
+            throw new Error("La jornada actual no está disponible");
+        }
+
+        await prisma.competitionState.upsert({
+            where: { id: 1 },
+            update: { currentMatchday },
+            create: { id: 1, currentMatchday },
+        });
+
+        const matchesUrl = new URL(
+            "https://api.football-data.org/v4/competitions/PD/matches"
+        );
+        matchesUrl.searchParams.set(
+            "dateFrom",
+            competitionData.currentSeason.startDate.slice(0, 10)
+        );
+        matchesUrl.searchParams.set(
+            "dateTo",
+            competitionData.currentSeason.endDate.slice(0, 10)
+        );
+
+        const response = await fetch(matchesUrl, {
+            headers: {
+                "X-Auth-Token": apiKey,
+            },
+            cache: "no-store",
+        });
+
         if (!response.ok) {
             const message = await response.text();
             throw new Error(`Football API ${response.status}: ${message}`);
         }
 
         const data: { matches: ApiMatch[] } = await response.json();
-
-        //Sincronización de la jornada actual
-
-        const competitionResponse = await fetch(
-    "https://api.football-data.org/v4/competitions/PD",
-    {
-        headers: {
-            "X-Auth-Token": apiKey,
-        },
-        cache: "no-store",
-    }
-);
-
-if (!competitionResponse.ok) {
-    throw new Error(
-        `Error al obtener la competición: ${competitionResponse.status}`
-    );
-}
-
-const competitionData: {
-    currentSeason: {
-        currentMatchday: number | null;
-    };
-} = await competitionResponse.json();
-
-const currentMatchday =
-    competitionData.currentSeason.currentMatchday;
-
-if (currentMatchday === null) {
-    throw new Error("La jornada actual no está disponible");
-}
-
-await prisma.competitionState.upsert({
-    where: { id: 1 },
-    update: { currentMatchday },
-    create: { id: 1, currentMatchday },
-});
 
         let saved = 0;
         let skipped = 0;

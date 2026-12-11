@@ -22,9 +22,9 @@ function Profit({ amount }: { amount: number }) {
 function PodiumCard({ player }: { player: LeaderboardEntry }) {
 
     const medals: Record<number, string> = {
-        1: "🥇",
-        2: "🥈",
-        3: "🥉",
+        1: "",
+        2: "",
+        3: "",
     };
 
     return (
@@ -50,6 +50,7 @@ function PodiumCard({ player }: { player: LeaderboardEntry }) {
 
         </div>
     );
+    
 }
 
 async function LeaderboardContent() {

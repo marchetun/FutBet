@@ -16,6 +16,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [username, setUsername] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -40,6 +41,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     body: JSON.stringify({
                         email,
                         password,
+                        ...(isRegister ? { username } : {}),
                     }),
                 }
             );
@@ -78,6 +80,36 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         ? "Create your FutBet account"
                         : "Log in"}
                 </h1>
+
+                {isRegister && (
+                    <div>
+                        <label
+                            htmlFor="username"
+                            className="mb-2 block text-sm font-medium"
+                        >
+                            Username
+                        </label>
+
+                        <input
+                            id="username"
+                            type="text"
+                            required
+                            minLength={3}
+                            maxLength={20}
+                            pattern="[A-Za-z0-9_]+"
+                            autoComplete="username"
+                            value={username}
+                            onChange={(e) =>
+                                setUsername(e.target.value)
+                            }
+                            className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+                            placeholder="your_username"
+                        />
+                        <p className="mt-1 text-xs text-gray-500">
+                            3-20 characters: letters, numbers, and underscores
+                        </p>
+                    </div>
+                )}
 
                 <div>
                     <label

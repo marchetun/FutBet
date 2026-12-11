@@ -6,26 +6,30 @@ import { Prisma } from "@/generated/prisma/client";
 
 export async function POST(request : Request){
     try{
-        const {email, password} =  await request.json();
+        const {email, password, username} =  await request.json();
 
         // 1. Validar los datos recibidos
         if (
             typeof email !== "string" ||
             typeof password !== "string" ||
+            typeof username !== "string" ||
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
             email.length > 254 ||
             password.length < 8 ||
-            password.length > 128
+            password.length > 128 ||
+            username.trim().length < 3 ||
+            username.trim().length > 20 ||
+            !/^[A-Za-z0-9_]+$/.test(username.trim())
         ) {
             return NextResponse.json(
-                { error: "Invalid email or password" },
+                { error: "Invalid email, password, or username" },
                 { status: 400 }
             );
             }
     
         //Normalize email
-
-        const normalize_email = email.trim().toLocaleLowerCase();
+        const normalize_email = email.trim().toLowerCase();
+        const normalize_username = username.trim().toLowerCase();
 
         const existingUser = await prisma.user.findUnique({
             where : {
@@ -41,6 +45,18 @@ export async function POST(request : Request){
             );
         }
 
+        const existingUsername = await prisma.user.findUnique({
+            where: {
+                username: normalize_username,
+            },
+        });
+
+        if (existingUsername) {
+            return NextResponse.json(
+                { error: "Username is already registered" },
+                { status: 409 }
+            );
+        }
 
         const passwordHash = await bcrypt.hash(password, 12);
     
@@ -48,6 +64,7 @@ export async function POST(request : Request){
             data : {
                 email : normalize_email,
                 passwordHash,
+                username: normalize_username,
                 role : "NORMAL",
             },
         });
@@ -60,6 +77,7 @@ export async function POST(request : Request){
                 user: {
                     id: user.id,
                     email: user.email,
+                    username: user.username,
                     role: user.role,
                 },
             },
@@ -71,6 +89,19 @@ export async function POST(request : Request){
             error instanceof Prisma.PrismaClientKnownRequestError &&
             error.code === "P2002"
         ) {
+            const target = error.meta?.target;
+            if (
+                Array.isArray(target)
+                    ? target.includes("username")
+                    : typeof target === "string" &&
+                      target.includes("username")
+            ) {
+                return NextResponse.json(
+                    { error: "Username is already registered" },
+                    { status: 409 }
+                );
+            }
+
             return NextResponse.json(
                 { error: "Email is already registered" },
                 { status: 409 }
